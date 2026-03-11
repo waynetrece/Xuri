@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iWare x 沐家 — 品牌官網建置提案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<style>
+:root{
+  --bg:#0a0a0a;--bg2:#111;--card:#151515;--card2:#1c1c1c;
+  --text:#f5f5f5;--text2:#a0a0a0;--dim:#555;
+  --gold:#c8a55c;--gold-l:#e8d5a0;--gold-d:#96793a;--line:#1e1e1e;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);font-family:'Noto Sans TC','Inter',sans-serif;color:var(--text);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+/* ===== SECTIONS ===== */
+section{
+  min-height:100vh;width:100%;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  position:relative;overflow:hidden;
+}
+
+.inner{width:100%;max-width:1140px;padding:60px 56px;margin:0 auto}
+.inner.center{text-align:center;display:flex;flex-direction:column;align-items:center}
+
+h2{font-size:2.8em;font-weight:700;letter-spacing:-0.02em;margin:0 0 20px;line-height:1.2}
+h3{font-size:1.4em;color:var(--gold);font-weight:500;margin:0 0 14px}
+p{font-size:1.1em;line-height:1.7;color:var(--text2);margin:0 0 12px}
+
+/* ===== ANIMATIONS ===== */
+.a{opacity:0;transform:translateY(32px)}
+
+/* ===== PROGRESS BAR ===== */
+.progress-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-l));z-index:999;width:0%;transition:width 0.1s}
+
+/* ===== COVER ===== */
+.slide-cover{text-align:center;background:radial-gradient(ellipse at 30% 50%,#1a1510 0%,var(--bg) 70%)}
+.cover-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(200,165,92,0.06) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);filter:blur(60px);pointer-events:none}
+.cover-brand{font-size:1.15em;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold);font-weight:300;margin-bottom:24px}
+.cover-title{font-size:5.5em;font-weight:900;background:linear-gradient(135deg,#c8a55c,#e8d5a0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:10px}
+.cover-sub{font-size:1.6em;color:var(--text2);font-weight:300}
+.cover-date{margin-top:48px;font-size:0.95em;color:var(--dim)}
+.cover-line{width:60px;height:2px;background:var(--gold);margin:18px auto}
+
+/* ===== CARDS ===== */
+.cards{display:grid;gap:14px;margin-top:20px;width:100%}
+.cards-2{grid-template-columns:1fr 1fr}
+.cards-4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;
+  transition:all 0.5s cubic-bezier(0.4,0,0.2,1);cursor:default;position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(200,165,92,0.08) 0%,transparent 50%);
+  opacity:0;transition:opacity 0.4s;pointer-events:none;
+}
+.card:hover::before{opacity:1}
+.card::after{
+  content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background:radial-gradient(circle at 50% 50%,rgba(200,165,92,0.06) 0%,transparent 50%);
+  opacity:1;pointer-events:none;animation:cardGlow 4s ease-in-out infinite alternate;
+}
+.card:hover::after{opacity:0}
+@keyframes cardGlow{
+  0%{transform:translate(-10%,-10%)}
+  50%{transform:translate(10%,10%)}
+  100%{transform:translate(-10%,-10%)}
+}
+.card:hover{border-color:var(--gold-d);transform:translateY(-6px);box-shadow:0 16px 48px rgba(200,165,92,0.1)}
+.card h4{font-size:1.1em;font-weight:600;color:var(--text);margin:0 0 6px}
+.card p{font-size:0.9em;color:var(--text2);margin:0;line-height:1.5}
+.card-tag{display:inline-block;font-size:0.75em;padding:4px 10px;background:rgba(200,165,92,0.1);color:var(--gold);border-radius:20px;margin-bottom:8px;font-weight:500}
+.card-link{display:inline-flex;align-items:center;gap:6px;font-size:0.82em;color:var(--gold);margin-top:10px;font-weight:500;transition:gap 0.3s}
+.card-link:hover{gap:10px}
+
+/* ===== STATS ===== */
+.stats{display:flex;gap:44px;margin-top:28px;justify-content:center}
+.stat{text-align:center}
+.stat-n{font-size:1.8em;font-weight:700;color:var(--gold);line-height:1;margin-bottom:6px}
+.stat-l{font-size:0.85em;color:var(--dim)}
+
+/* ===== FEATURE SECTIONS ===== */
+.feat{padding:0!important}
+.feat-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(0.3)}
+.feat-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,10,10,0.88) 0%,rgba(10,10,10,0.55) 50%,rgba(10,10,10,0.35) 100%)}
+.feat-content{position:relative;z-index:2;width:100%;max-width:1140px;padding:60px 56px;margin:0 auto;display:flex;gap:44px;align-items:center}
+.feat-text{flex:1;min-width:0}
+.feat-text h2{font-size:2.4em;margin-bottom:12px}
+.feat-text p{font-size:1.05em;color:rgba(255,255,255,0.72);max-width:440px;margin-bottom:18px}
+.feat-tags{display:flex;flex-wrap:wrap;gap:7px}
+.feat-tag{background:rgba(200,165,92,0.08);border:1px solid rgba(200,165,92,0.22);border-radius:8px;padding:8px 16px;font-size:0.88em;color:var(--gold-l);backdrop-filter:blur(8px)}
+
+/* ===== BROWSER WIREFRAME ===== */
+.bw{background:rgba(20,20,20,0.92);border:1px solid rgba(255,255,255,0.1);border-radius:14px;overflow:hidden;flex:1;min-width:0;max-width:480px;backdrop-filter:blur(12px);box-shadow:0 20px 60px rgba(0,0,0,0.5)}
+.bw-top{background:rgba(26,26,26,0.95);padding:9px 14px;display:flex;align-items:center;gap:6px;border-bottom:1px solid rgba(255,255,255,0.06)}
+.bw-top .d{width:9px;height:9px;border-radius:50%}
+.bw-top .r{background:#ff5f57}.bw-top .y{background:#ffbd2e}.bw-top .g{background:#28c840}
+.bw-top .u{flex:1;background:rgba(255,255,255,0.04);border-radius:5px;padding:3px 10px;font-size:0.55em;color:#444;margin-left:6px}
+.wf{padding:12px;display:flex;flex-direction:column;gap:8px}
+.wf-nav{display:flex;gap:8px;align-items:center;padding:5px 8px;background:rgba(255,255,255,0.03);border-radius:6px}
+.wf-nav .logo{width:36px;height:10px;background:var(--gold);border-radius:3px;opacity:0.5}
+.wf-nav .links{display:flex;gap:5px;margin-left:auto}
+.wf-nav .links span{width:24px;height:5px;background:rgba(255,255,255,0.1);border-radius:3px}
+.wf-row{display:flex;gap:6px}
+.wf-box{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:0.5em;color:#555;text-align:center;padding:4px}
+.wf-box.gold{border-color:rgba(200,165,92,0.3);background:rgba(200,165,92,0.06);color:var(--gold)}
+.wf-box.lg{height:70px}
+.wf-box.md{height:42px}
+.wf-box.sm{height:26px}
+.wf-label{font-size:0.48em;color:var(--gold);text-align:center;padding:2px 0;letter-spacing:0.05em}
+.wf-divider{height:1px;background:rgba(255,255,255,0.04);margin:2px 0}
+.wf-thumb-row{display:flex;gap:4px}
+.wf-thumb{flex:1;height:22px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:3px}
+.wf-thumb.active{border-color:rgba(200,165,92,0.4);background:rgba(200,165,92,0.06)}
+.wf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.wf-grid-item{aspect-ratio:4/3;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:0.45em;color:#444}
+.wf-grid-item.hl{border-color:rgba(200,165,92,0.3);background:rgba(200,165,92,0.05)}
+.wf-lightbox{background:rgba(0,0,0,0.8);border-radius:5px;padding:8px;display:flex;align-items:center;gap:6px}
+.wf-lb-arrow{width:18px;height:18px;border:1px solid #333;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.45em;color:#555;flex-shrink:0}
+.wf-lb-img{flex:1;aspect-ratio:16/10;background:rgba(255,255,255,0.05);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:0.45em;color:#555}
+.wf-lb-counter{text-align:center;font-size:0.4em;color:#444;margin-top:3px}
+.wf-form-field{display:flex;flex-direction:column;gap:1px}
+.wf-form-field label{font-size:0.45em;color:#555}
+.wf-form-field .input{height:16px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:3px}
+.wf-form-field .textarea{height:28px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:3px}
+.wf-btn{background:var(--gold);color:#0a0a0a;padding:3px 10px;border-radius:4px;font-size:0.48em;font-weight:600;display:inline-block;align-self:flex-end}
+.wf-map{height:28px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:0.42em;color:#444}
+
+/* ===== WIREFRAME ANNOTATION CALLOUTS ===== */
+.wf-anno{
+  position:relative;display:inline-flex;align-items:center;gap:4px;
+  font-size:0.42em;color:var(--gold-l);background:rgba(200,165,92,0.1);
+  border:1px solid rgba(200,165,92,0.25);border-radius:4px;padding:2px 6px;
+  margin:2px 0;
+}
+.wf-anno::before{content:'→';color:var(--gold);font-size:0.9em}
+
+/* ===== CTA CONTACT INFO ===== */
+.cta-contact-label{font-size:0.8em;color:var(--dim);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px}
+.cta-contact-value{font-size:1.4em;color:var(--gold);font-weight:600;letter-spacing:0.01em}
+
+/* ===== ARCHITECTURE ===== */
+.arch-wrap{width:100%;display:flex;justify-content:center;margin-top:16px}
+.arch-wrap svg{width:100%;max-width:960px}
+.arch-wrap svg text{font-family:'Noto Sans TC','Inter',sans-serif}
+
+/* ===== TIMELINE ===== */
+.tl{display:flex;gap:0;margin-top:36px;position:relative;width:100%;max-width:1060px}
+.tl::before{content:'';position:absolute;top:28px;left:50px;right:50px;height:2px;background:var(--line)}
+.tl-s{flex:1;text-align:center;position:relative}
+.tl-dot{width:16px;height:16px;border-radius:50%;background:var(--gold);margin:20px auto 12px;position:relative;z-index:1;box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--gold-d)}
+.tl-s .sn{font-size:0.75em;color:var(--gold);font-weight:600;letter-spacing:0.08em}
+.tl-s h4{font-size:1em;color:var(--text);margin:5px 0 3px;font-weight:600}
+.tl-s p{font-size:0.8em;color:var(--dim);margin:0;padding:0 4px}
+
+/* ===== CTA ===== */
+.slide-cta{text-align:center;background:radial-gradient(ellipse at 70% 50%,#1a1510 0%,var(--bg) 70%)}
+
+/* ===== SCROLL INDICATOR ===== */
+.scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0.4}
+.scroll-hint span{font-size:0.65em;color:var(--dim);letter-spacing:0.15em;text-transform:uppercase}
+.scroll-mouse{width:20px;height:32px;border:2px solid var(--dim);border-radius:10px;position:relative}
+.scroll-mouse::after{content:'';position:absolute;top:6px;left:50%;transform:translateX(-50%);width:3px;height:6px;background:var(--dim);border-radius:2px;animation:scrollDown 1.5s infinite}
+@keyframes scrollDown{0%{opacity:1;transform:translateX(-50%) translateY(0)}100%{opacity:0;transform:translateX(-50%) translateY(10px)}}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- 1. COVER -->
+<section class="slide-cover">
+  <div class="cover-glow"></div>
+  <div class="cover-brand a">iWare Design</div>
+  <div class="cover-line a"></div>
+  <div class="cover-title a">沐家</div>
+  <div class="cover-sub a">品牌官網建置提案</div>
+  <div class="cover-date a">2026.03</div>
+  <div class="scroll-hint"><div class="scroll-mouse"></div><span>Scroll</span></div>
+</section>
+
+<!-- 2. ABOUT -->
+<section>
+  <div class="inner center">
+    <h2 class="a">關於 iWare</h2>
+    <p class="a" style="max-width:620px;text-align:center;">馬亞科技自 1996 年成立至今，累積近 3,000 家各行各業客戶的網站製作經驗。<br>從專案規劃、視覺設計到程式開發，提供一站式的網站建置服務。</p>
+    <div class="stats">
+      <div class="stat a"><div class="stat-n">30 年</div><div class="stat-l">網站製作經驗</div></div>
+      <div class="stat a"><div class="stat-n">3,000+</div><div class="stat-l">服務客戶</div></div>
+      <div class="stat a"><div class="stat-n">37 人</div><div class="stat-l">專業團隊</div></div>
+      <div class="stat a"><div class="stat-n">3 據點</div><div class="stat-l">台北 / 台中 / 台南</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2B. SERVICES & STRENGTHS -->
+<section>
+  <div class="inner">
+    <h2 class="a" style="text-align:center">一站式服務</h2>
+    <p class="a" style="text-align:center;max-width:600px;margin:0 auto 24px">從規劃到上線，iWare 提供完整的網站建置與維運服務。</p>
+    <div class="cards" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card a" style="text-align:center;padding:28px 16px">
+        <div style="font-size:1.8em;margin-bottom:8px;opacity:0.2">&#9998;</div>
+        <h4>網頁設計</h4>
+        <p>動畫設計、網站視覺 UI、行動版網頁、Web 應用系統整合</p>
+      </div>
+      <div class="card a" style="text-align:center;padding:28px 16px">
+        <div style="font-size:1.8em;margin-bottom:8px;opacity:0.2">&#9881;</div>
+        <h4>程式開發</h4>
+        <p>線上購物、商品模組、系統及網站整合、客製化程式</p>
+      </div>
+      <div class="card a" style="text-align:center;padding:28px 16px">
+        <div style="font-size:1.8em;margin-bottom:8px;opacity:0.2">&#9883;</div>
+        <h4>系統規劃</h4>
+        <p>投審稿製作、線上問卷測驗、子母網站架構系統</p>
+      </div>
+      <div class="card a" style="text-align:center;padding:28px 16px">
+        <div style="font-size:1.8em;margin-bottom:8px;opacity:0.2">&#9729;</div>
+        <h4>主機託管</h4>
+        <p>FTP / DNS 託管、虛擬主機、網站託管、專人維護</p>
+      </div>
+      <div class="card a" style="text-align:center;padding:28px 16px">
+        <div style="font-size:1.8em;margin-bottom:8px;opacity:0.2">&#9906;</div>
+        <h4>SEO 行銷</h4>
+        <p>關鍵字優化、關鍵字廣告、社群網站高手</p>
+      </div>
+      <div class="card a" style="text-align:center;padding:28px 16px">
+        <div style="font-size:1.8em;margin-bottom:8px;opacity:0.2">&#9635;</div>
+        <h4>3D 環景攝影</h4>
+        <p>Matterport 360 環景拍攝，完美將場景數位化</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2B2. 3D SPACE -->
+<section class="feat">
+  <div class="feat-bg" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1920&q=80')"></div>
+  <div class="feat-overlay"></div>
+  <div class="feat-content" style="flex-direction:column;align-items:center;text-align:center;gap:28px">
+    <div style="max-width:700px">
+      <h3 class="a">iWare 獨家服務</h3>
+      <h2 class="a">3D 環景空間掃描</h2>
+      <p class="a" style="color:rgba(255,255,255,0.75);max-width:600px;margin:0 auto 20px">使用 Matterport 專業設備進行現場 3D 掃描，讓客戶在線上就能身臨其境瀏覽您的展場、門市或案場空間。</p>
+    </div>
+    <div class="cards" style="grid-template-columns:repeat(3,1fr);max-width:800px;gap:12px">
+      <div class="card a" style="text-align:center;padding:20px 14px;background:rgba(20,20,20,0.85);backdrop-filter:blur(8px)">
+        <h4 style="color:var(--gold);margin-bottom:6px">場域導覽</h4>
+        <p style="font-size:0.85em">身臨其境的深度空間體驗，360 度自由移動瀏覽</p>
+      </div>
+      <div class="card a" style="text-align:center;padding:20px 14px;background:rgba(20,20,20,0.85);backdrop-filter:blur(8px)">
+        <h4 style="color:var(--gold);margin-bottom:6px">娃娃屋模式</h4>
+        <p style="font-size:0.85em">3D 立體整體配置概覽，俯瞰完整空間結構</p>
+      </div>
+      <div class="card a" style="text-align:center;padding:20px 14px;background:rgba(20,20,20,0.85);backdrop-filter:blur(8px)">
+        <h4 style="color:var(--gold);margin-bottom:6px">標籤互動</h4>
+        <p style="font-size:0.85em">在空間中添加文字、圖片、影音、超連結等資訊</p>
+      </div>
+      <div class="card a" style="text-align:center;padding:20px 14px;background:rgba(20,20,20,0.85);backdrop-filter:blur(8px)">
+        <h4 style="color:var(--gold);margin-bottom:6px">測量工具</h4>
+        <p style="font-size:0.85em">線上即可快速量測空間與物件尺寸</p>
+      </div>
+      <div class="card a" style="text-align:center;padding:20px 14px;background:rgba(20,20,20,0.85);backdrop-filter:blur(8px)">
+        <h4 style="color:var(--gold);margin-bottom:6px">權限控管</h4>
+        <p style="font-size:0.85em">加密保護敏感場域，依需求開放瀏覽權限</p>
+      </div>
+      <div class="card a" style="text-align:center;padding:20px 14px;background:rgba(20,20,20,0.85);backdrop-filter:blur(8px)">
+        <h4 style="color:var(--gold);margin-bottom:6px">網頁整合</h4>
+        <p style="font-size:0.85em">嵌入官網、串接 Google 街景與社群媒體</p>
+      </div>
+    </div>
+    <a href="https://3dspace.iware.com.tw/" target="_blank" class="a" style="display:inline-block;padding:12px 32px;background:var(--gold);color:#0a0a0a;border-radius:8px;font-weight:600;font-size:0.95em;transition:transform 0.3s;margin-top:4px">查看 3D 環景案例 &#8599;</a>
+  </div>
+</section>
+
+<!-- 2C. TRUST -->
+<section>
+  <div class="inner center">
+    <h2 class="a">數千家企業的信賴</h2>
+    <p class="a" style="max-width:600px;text-align:center">企業文化：「誠實，定位，成就客戶」。<br>歷經網路泡沫化、金融海嘯，iWare 穩定成長至今。</p>
+    <div class="cards" style="grid-template-columns:repeat(5,1fr);margin-top:24px">
+      <div class="card a" style="text-align:center;padding:20px 10px;border-color:transparent;background:transparent">
+        <div class="stat-n" style="font-size:1.8em">110+</div>
+        <p style="font-size:0.88em;margin-top:4px">政府學術機關</p>
+      </div>
+      <div class="card a" style="text-align:center;padding:20px 10px;border-color:transparent;background:transparent">
+        <div class="stat-n" style="font-size:1.8em">3,000+</div>
+        <p style="font-size:0.88em;margin-top:4px">貿易製造業</p>
+      </div>
+      <div class="card a" style="text-align:center;padding:20px 10px;border-color:transparent;background:transparent">
+        <div class="stat-n" style="font-size:1.8em">1,300+</div>
+        <p style="font-size:0.88em;margin-top:4px">3C 科技</p>
+      </div>
+      <div class="card a" style="text-align:center;padding:20px 10px;border-color:transparent;background:transparent">
+        <div class="stat-n" style="font-size:1.8em">500+</div>
+        <p style="font-size:0.88em;margin-top:4px">餐飲美食</p>
+      </div>
+      <div class="card a" style="text-align:center;padding:20px 10px;border-color:transparent;background:transparent">
+        <div class="stat-n" style="font-size:1.8em">80+</div>
+        <p style="font-size:0.88em;margin-top:4px">美容精品</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PORTFOLIO -->
+<section>
+  <div class="inner">
+    <h2 class="a">同產業實績</h2>
+    <p class="a">以下是我們近期在設計與建築產業的網站作品。</p>
+    <div class="cards cards-2">
+      <a href="https://swdesign.iware.com.tw/" target="_blank" class="card a" style="cursor:pointer"><div class="card-tag">室內設計</div><h4>西瓦設計</h4><p>現代簡約風格，GSAP 滾動視差動畫，沉浸式作品展示</p><span class="card-link">查看網站 &#8599;</span></a>
+      <a href="https://bs-design.iware.com.tw/" target="_blank" class="card a" style="cursor:pointer"><div class="card-tag">室內設計</div><h4>彼向設計</h4><p>深色調沉浸式設計，全屏滾動瀏覽，獲獎作品展示</p><span class="card-link">查看網站 &#8599;</span></a>
+      <a href="https://www.shiefu.com.tw/" target="_blank" class="card a" style="cursor:pointer"><div class="card-tag">建築房地產</div><h4>協富建設</h4><p>專業建案展示，高品質建築攝影，品牌形象塑造</p><span class="card-link">查看網站 &#8599;</span></a>
+      <a href="https://chaoyi-design.com/" target="_blank" class="card a" style="cursor:pointer"><div class="card-tag">室內裝修</div><h4>巢藝設計</h4><p>國際設計大獎作品，動態輪播系統，設計案例展廳</p><span class="card-link">查看網站 &#8599;</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 4. UNDERSTANDING -->
+<section>
+  <div class="inner center">
+    <h2 class="a">我們理解你的需求</h2>
+    <p class="a" style="max-width:560px;text-align:center">根據您提供的架構規劃，沐家官網需要 4 大核心區塊。</p>
+    <div class="cards cards-4">
+      <div class="card a" style="text-align:center;padding:24px 14px"><div style="font-size:1.6em;margin-bottom:6px;color:var(--gold);font-weight:300">01</div><h4>關於沐家</h4><p>品牌故事<br>經營理念</p></div>
+      <div class="card a" style="text-align:center;padding:24px 14px"><div style="font-size:1.6em;margin-bottom:6px;color:var(--gold);font-weight:300">02</div><h4>產品介紹</h4><p>品牌分類<br>系列展示</p></div>
+      <div class="card a" style="text-align:center;padding:24px 14px"><div style="font-size:1.6em;margin-bottom:6px;color:var(--gold);font-weight:300">03</div><h4>作品案例</h4><p>案場照片<br>Lightbox 瀏覽</p></div>
+      <div class="card a" style="text-align:center;padding:24px 14px"><div style="font-size:1.6em;margin-bottom:6px;color:var(--gold);font-weight:300">04</div><h4>聯繫我們</h4><p>預約諮詢<br>聯絡表單</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. ARCHITECTURE -->
+<section>
+  <div class="inner center">
+    <h2 class="a">網站架構</h2>
+    <div class="arch-wrap a">
+      <svg viewBox="0 0 960 460" fill="none">
+        <defs>
+          <linearGradient id="gG" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#c8a55c"/><stop offset="100%" stop-color="#e8d5a0"/></linearGradient>
+          <filter id="gl"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <ellipse cx="480" cy="45" rx="220" ry="30" fill="#c8a55c" opacity="0.03" filter="url(#gl)"/>
+        <rect x="310" y="12" width="340" height="46" rx="23" fill="url(#gG)"/>
+        <text x="480" y="41" text-anchor="middle" fill="#0a0a0a" font-size="15" font-weight="700">沐家官網</text>
+        <path d="M385 58 L138 120" stroke="#c8a55c" stroke-width="1.2" opacity="0.3"/>
+        <path d="M440 58 L355 120" stroke="#c8a55c" stroke-width="1.2" opacity="0.3"/>
+        <path d="M520 58 L605 120" stroke="#c8a55c" stroke-width="1.2" opacity="0.3"/>
+        <path d="M575 58 L822 120" stroke="#c8a55c" stroke-width="1.2" opacity="0.3"/>
+        <circle cx="385" cy="58" r="3" fill="#c8a55c" filter="url(#gl)"/>
+        <circle cx="440" cy="58" r="3" fill="#c8a55c" filter="url(#gl)"/>
+        <circle cx="520" cy="58" r="3" fill="#c8a55c" filter="url(#gl)"/>
+        <circle cx="575" cy="58" r="3" fill="#c8a55c" filter="url(#gl)"/>
+        <rect x="30" y="120" width="200" height="82" rx="11" fill="#151515" stroke="#222" stroke-width="1.2"/>
+        <text x="130" y="155" text-anchor="middle" fill="#f5f5f5" font-size="14" font-weight="700">關於沐家</text>
+        <text x="130" y="178" text-anchor="middle" fill="#a0a0a0" font-size="10">公司介紹頁 / 1 頁</text>
+        <rect x="250" y="120" width="200" height="82" rx="11" fill="#151515" stroke="#c8a55c" stroke-width="1.2"/>
+        <text x="350" y="155" text-anchor="middle" fill="#f5f5f5" font-size="14" font-weight="700">產品介紹</text>
+        <text x="350" y="178" text-anchor="middle" fill="#e8d5a0" font-size="10">品牌 / 系列列表</text>
+        <line x1="350" y1="202" x2="350" y2="250" stroke="#c8a55c" stroke-width="1.2" opacity="0.35" stroke-dasharray="4,3"/>
+        <polygon points="350,257 344,248 356,248" fill="#c8a55c" opacity="0.4"/>
+        <rect x="260" y="260" width="180" height="68" rx="9" fill="#1a1510" stroke="#96793a" stroke-width="1"/>
+        <text x="350" y="290" text-anchor="middle" fill="#e8d5a0" font-size="12" font-weight="600">產品詳細頁</text>
+        <text x="350" y="310" text-anchor="middle" fill="#a0a0a0" font-size="9">大圖 + 小圖 + 規格 / 約 8 頁</text>
+        <rect x="470" y="120" width="200" height="82" rx="11" fill="#151515" stroke="#222" stroke-width="1.2"/>
+        <text x="570" y="155" text-anchor="middle" fill="#f5f5f5" font-size="14" font-weight="700">作品案例</text>
+        <text x="570" y="178" text-anchor="middle" fill="#a0a0a0" font-size="10">案場照片 Grid</text>
+        <line x1="570" y1="202" x2="570" y2="250" stroke="#555" stroke-width="1.2" opacity="0.25" stroke-dasharray="4,3"/>
+        <polygon points="570,257 564,248 576,248" fill="#555" opacity="0.3"/>
+        <rect x="480" y="260" width="180" height="55" rx="9" fill="#151515" stroke="#333" stroke-width="1" stroke-dasharray="5,3"/>
+        <text x="570" y="285" text-anchor="middle" fill="#a0a0a0" font-size="11">Lightbox 放大</text>
+        <text x="570" y="302" text-anchor="middle" fill="#555" font-size="9">Overlay / 不跳頁</text>
+        <rect x="690" y="120" width="200" height="82" rx="11" fill="#151515" stroke="#222" stroke-width="1.2"/>
+        <text x="790" y="155" text-anchor="middle" fill="#f5f5f5" font-size="14" font-weight="700">聯繫我們</text>
+        <text x="790" y="178" text-anchor="middle" fill="#a0a0a0" font-size="10">預約 / 諮詢表單</text>
+        <line x1="310" y1="328" x2="210" y2="375" stroke="#96793a" stroke-width="1" opacity="0.2"/>
+        <line x1="390" y1="328" x2="430" y2="375" stroke="#96793a" stroke-width="1" opacity="0.2"/>
+        <rect x="100" y="378" width="200" height="50" rx="9" fill="rgba(200,165,92,0.05)" stroke="rgba(200,165,92,0.18)" stroke-width="1"/>
+        <text x="200" y="400" text-anchor="middle" fill="#e8d5a0" font-size="11" font-weight="600">義大利進口</text>
+        <text x="200" y="418" text-anchor="middle" fill="#a0a0a0" font-size="9">1 品牌 / 5 個系列</text>
+        <rect x="320" y="378" width="200" height="50" rx="9" fill="rgba(200,165,92,0.05)" stroke="rgba(200,165,92,0.18)" stroke-width="1"/>
+        <text x="420" y="400" text-anchor="middle" fill="#e8d5a0" font-size="11" font-weight="600">國產</text>
+        <text x="420" y="418" text-anchor="middle" fill="#a0a0a0" font-size="9">3 個系列</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 6. FEATURE: PRODUCT LISTING -->
+<section class="feat">
+  <div class="feat-bg" style="background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&q=80')"></div>
+  <div class="feat-overlay"></div>
+  <div class="feat-content">
+    <div class="feat-text">
+      <h2 class="a">產品展示頁</h2>
+      <p class="a">清楚的品牌分類與系列展示，讓訪客第一眼就找到需要的產品。</p>
+      <div class="feat-tags">
+        <span class="feat-tag a">義大利進口 / 國產分類</span>
+        <span class="feat-tag a">品牌形象區</span>
+        <span class="feat-tag a">系列卡片排列</span>
+        <span class="feat-tag a">一鍵進入詳細頁</span>
+      </div>
+    </div>
+    <div class="bw a">
+      <div class="bw-top"><span class="d r"></span><span class="d y"></span><span class="d g"></span><span class="u">muji-home.com/products</span></div>
+      <div class="wf">
+        <div class="wf-nav"><div class="logo"></div><div class="links"><span></span><span></span><span></span><span></span></div></div>
+        <div class="wf-anno">訪客選擇進口或國產品牌</div>
+        <div class="wf-row">
+          <div class="wf-box gold md" style="flex:1">義大利進口<br>1 品牌</div>
+          <div class="wf-box md" style="flex:1">國產<br>3 系列</div>
+        </div>
+        <div class="wf-anno">各系列以卡片形式排列展示</div>
+        <div class="wf-row">
+          <div class="wf-box" style="flex:1;height:48px;flex-direction:column;gap:2px"><div style="width:100%;height:24px;background:rgba(255,255,255,0.04);border-radius:3px"></div><span style="font-size:0.45em;color:#555">系列 A</span></div>
+          <div class="wf-box" style="flex:1;height:48px;flex-direction:column;gap:2px"><div style="width:100%;height:24px;background:rgba(255,255,255,0.04);border-radius:3px"></div><span style="font-size:0.45em;color:#555">系列 B</span></div>
+          <div class="wf-box gold" style="flex:1;height:48px;flex-direction:column;gap:2px"><div style="width:100%;height:24px;background:rgba(200,165,92,0.08);border-radius:3px"></div><span style="font-size:0.45em">系列 C</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. FEATURE: PRODUCT DETAIL -->
+<section class="feat">
+  <div class="feat-bg" style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920&q=80')"></div>
+  <div class="feat-overlay"></div>
+  <div class="feat-content">
+    <div class="feat-text">
+      <h2 class="a">產品詳細頁</h2>
+      <p class="a">每個產品系列都有獨立頁面，大圖展示搭配完整規格說明。</p>
+      <div class="feat-tags">
+        <span class="feat-tag a">高品質產品大圖</span>
+        <span class="feat-tag a">多角度小圖切換</span>
+        <span class="feat-tag a">材質與規格說明</span>
+        <span class="feat-tag a">相關系列推薦</span>
+      </div>
+    </div>
+    <div class="bw a">
+      <div class="bw-top"><span class="d r"></span><span class="d y"></span><span class="d g"></span><span class="u">muji-home.com/products/marble-01</span></div>
+      <div class="wf">
+        <div class="wf-nav"><div class="logo"></div><div class="links"><span></span><span></span><span></span><span></span></div></div>
+        <div class="wf-box gold lg" style="width:100%">產品主圖</div>
+        <div class="wf-anno">點擊小圖可切換主圖角度</div>
+        <div class="wf-thumb-row"><div class="wf-thumb active"></div><div class="wf-thumb"></div><div class="wf-thumb"></div><div class="wf-thumb"></div></div>
+        <div class="wf-divider"></div>
+        <div style="display:flex;gap:6px">
+          <div style="flex:2;display:flex;flex-direction:column;gap:3px"><div class="wf-anno" style="font-size:0.38em">材質 / 尺寸 / 色號一覽</div><div class="wf-box sm" style="width:100%">材質 / 尺寸 / 色號</div></div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:3px"><div class="wf-anno" style="font-size:0.38em">同系列推薦</div><div class="wf-box sm" style="width:100%">系列 B</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FEATURE: GALLERY -->
+<section class="feat">
+  <div class="feat-bg" style="background-image:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1920&q=80')"></div>
+  <div class="feat-overlay"></div>
+  <div class="feat-content">
+    <div class="feat-text">
+      <h2 class="a">作品案例 Gallery</h2>
+      <p class="a">用真實案場照片說服客戶。點擊直接放大，不跳頁。</p>
+      <div class="feat-tags">
+        <span class="feat-tag a">案場照片 Grid 排列</span>
+        <span class="feat-tag a">Lightbox 點擊放大</span>
+        <span class="feat-tag a">左右切換 + 頁碼</span>
+        <span class="feat-tag a">不跳頁</span>
+      </div>
+    </div>
+    <div class="bw a">
+      <div class="bw-top"><span class="d r"></span><span class="d y"></span><span class="d g"></span><span class="u">muji-home.com/portfolio</span></div>
+      <div class="wf">
+        <div class="wf-nav"><div class="logo"></div><div class="links"><span></span><span></span><span></span><span></span></div></div>
+        <div class="wf-anno">照片以 3 欄 Grid 排列</div>
+        <div class="wf-grid">
+          <div class="wf-grid-item hl">案場 1</div><div class="wf-grid-item">案場 2</div><div class="wf-grid-item">案場 3</div>
+          <div class="wf-grid-item">案場 4</div><div class="wf-grid-item">案場 5</div><div class="wf-grid-item">案場 6</div>
+        </div>
+        <div class="wf-anno">點擊照片後 Lightbox 放大瀏覽</div>
+        <div class="wf-lightbox">
+          <div class="wf-lb-arrow">&larr;</div>
+          <div style="flex:1"><div class="wf-lb-img">照片放大瀏覽</div><div class="wf-lb-counter">1 / 10</div></div>
+          <div class="wf-lb-arrow">&rarr;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. FEATURE: CONTACT -->
+<section class="feat">
+  <div class="feat-bg" style="background-image:url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=80')"></div>
+  <div class="feat-overlay"></div>
+  <div class="feat-content">
+    <div class="feat-text">
+      <h2 class="a">預約 / 諮詢表單</h2>
+      <p class="a">完整的聯繫頁面，讓潛在客戶可以輕鬆預約諮詢。</p>
+      <div class="feat-tags">
+        <span class="feat-tag a">公司聯絡資訊</span>
+        <span class="feat-tag a">線上預約表單</span>
+        <span class="feat-tag a">即時通知</span>
+        <span class="feat-tag a">Google Maps</span>
+      </div>
+    </div>
+    <div class="bw a">
+      <div class="bw-top"><span class="d r"></span><span class="d y"></span><span class="d g"></span><span class="u">muji-home.com/contact</span></div>
+      <div class="wf" style="padding:10px;gap:5px">
+        <div class="wf-nav"><div class="logo"></div><div class="links"><span></span><span></span><span></span><span></span></div></div>
+        <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:6px 8px;align-items:center">
+          <div class="wf-anno" style="margin:0">電話 / 地址 / 營業時間</div>
+          <div class="wf-anno" style="margin:0">訪客填寫後即時通知</div>
+          <div class="wf-box" style="width:100%;height:28px;font-size:0.42em">02-XXXX-XXXX</div>
+          <div class="wf-box" style="width:100%;height:28px;font-size:0.42em;justify-content:flex-start;padding-left:8px;color:#555">姓名</div>
+          <div class="wf-box" style="width:100%;height:28px;font-size:0.42em">台北市 ...</div>
+          <div class="wf-box" style="width:100%;height:28px;font-size:0.42em;justify-content:flex-start;padding-left:8px;color:#555">電話</div>
+          <div class="wf-box" style="width:100%;height:28px;font-size:0.42em">週一至六 09:00–18:00</div>
+          <div class="wf-box" style="width:100%;height:28px;font-size:0.42em;justify-content:flex-start;padding-left:8px;color:#555">留言</div>
+          <div></div>
+          <div style="text-align:right"><span class="wf-btn">送出諮詢</span></div>
+        </div>
+        <div class="wf-map" style="height:28px">Google Maps 嵌入地圖</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. PROCESS -->
+<section>
+  <div class="inner center">
+    <h2 class="a">合作流程</h2>
+    <p class="a">從需求確認到正式上線，每個階段都有明確交付。</p>
+    <div class="tl">
+      <div class="tl-s tl-anim"><div class="sn">STEP 01</div><div class="tl-dot"></div><h4>瞭解需求</h4><p>訪談溝通<br>釐清功能目標</p></div>
+      <div class="tl-s tl-anim"><div class="sn">STEP 02</div><div class="tl-dot"></div><h4>規劃確認</h4><p>架構規劃<br>規格書確認</p></div>
+      <div class="tl-s tl-anim"><div class="sn">STEP 03</div><div class="tl-dot"></div><h4>簽約</h4><p>報價確認<br>合約簽訂</p></div>
+      <div class="tl-s tl-anim"><div class="sn">STEP 04</div><div class="tl-dot"></div><h4>資料提供</h4><p>圖文素材<br>產品資料彙整</p></div>
+      <div class="tl-s tl-anim"><div class="sn">STEP 05</div><div class="tl-dot"></div><h4>設計開發</h4><p>視覺設計<br>程式撰寫</p></div>
+      <div class="tl-s tl-anim"><div class="sn">STEP 06</div><div class="tl-dot"></div><h4>上線結案</h4><p>測試驗收<br>教育訓練</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. CTA -->
+<section class="slide-cta">
+  <div class="cover-glow"></div>
+  <div class="inner center" style="position:relative;z-index:1">
+    <div class="a" style="font-size:3em;font-weight:900">期待與您合作</div>
+    <div class="cover-line a"></div>
+    <div class="a" style="font-size:1.2em;color:var(--text2);font-weight:300;margin-bottom:32px">讓沐家的品牌價值，在線上完美呈現</div>
+    <div style="display:flex;gap:56px;flex-wrap:wrap;justify-content:center">
+      <div class="a" style="text-align:center"><div class="cta-contact-label">Contact</div><div class="cta-contact-value">Wayne 陳昱瑋</div></div>
+      <div class="a" style="text-align:center"><div class="cta-contact-label">Phone</div><div class="cta-contact-value">02-29995660 #265</div></div>
+      <div class="a" style="text-align:center"><div class="cta-contact-label">Email</div><div class="cta-contact-value">wayne@iware.com.tw</div></div>
+    </div>
+  </div>
+</section>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// Progress bar
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+});
+
+// Animate .a elements on scroll
+document.querySelectorAll('section').forEach(sec => {
+  const els = sec.querySelectorAll('.a');
+  if (!els.length) return;
+  ScrollTrigger.create({
+    trigger: sec,
+    start: 'top 75%',
+    once: true,
+    onEnter: () => {
+      gsap.to(els, { opacity: 1, y: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out' });
+    }
+  });
+});
+
+// Timeline sequential animation
+document.querySelectorAll('.tl-anim').forEach((el, i) => {
+  ScrollTrigger.create({
+    trigger: el.closest('.tl'),
+    start: 'top 75%',
+    once: true,
+    onEnter: () => {
+      gsap.to(el, { opacity: 1, y: 0, duration: 0.6, delay: i * 0.25, ease: 'power3.out' });
+    }
+  });
+  gsap.set(el, { opacity: 0, y: 30 });
+});
+
+// Ken Burns + Y parallax on feature backgrounds
+document.querySelectorAll('.feat-bg').forEach(bg => {
+  const sec = bg.closest('section');
+  gsap.fromTo(bg, { scale: 1.1 }, {
+    scale: 1, ease: 'none',
+    scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true }
+  });
+  gsap.fromTo(bg, { y: -30 }, {
+    y: 30, ease: 'none',
+    scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true }
+  });
+});
+
+// Stats counter animation on the About section
+(function() {
+  const statEls = document.querySelectorAll('.stat-n');
+  if (!statEls.length) return;
+  const trigger = statEls[0].closest('section');
+  ScrollTrigger.create({
+    trigger,
+    start: 'top 70%',
+    once: true,
+    onEnter: () => {
+      statEls.forEach(el => {
+        const raw = el.textContent.trim();
+        // Extract leading number (including commas) and suffix
+        const match = raw.match(/^([\d,]+)(.*)/);
+        if (!match) return;
+        const target = parseInt(match[1].replace(/,/g, ''), 10);
+        const suffix = match[2];
+        const useComma = match[1].includes(',');
+        gsap.fromTo({ val: 0 }, { val: target, duration: 1.8, ease: 'power2.out',
+          onUpdate: function() {
+            const v = Math.round(this.targets()[0].val);
+            el.textContent = (useComma ? v.toLocaleString('en-US') : v) + suffix;
+          }
+        });
+      });
+    }
+  });
+})();
+
+// Cards slide in from left with stagger
+document.querySelectorAll('.cards').forEach(cards => {
+  const items = cards.querySelectorAll('.card');
+  if (!items.length) return;
+  gsap.set(items, { opacity: 0, x: -40 });
+  ScrollTrigger.create({
+    trigger: cards,
+    start: 'top 78%',
+    once: true,
+    onEnter: () => {
+      gsap.to(items, { opacity: 1, x: 0, duration: 0.65, stagger: 0.12, ease: 'power3.out' });
+    }
+  });
+});
+
+// Architecture SVG path line draw animation
+(function() {
+  const archWrap = document.querySelector('.arch-wrap');
+  if (!archWrap) return;
+  const paths = archWrap.querySelectorAll('path, line');
+  paths.forEach(p => {
+    try {
+      const len = p.getTotalLength ? p.getTotalLength() : 200;
+      gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+    } catch(e) {
+      gsap.set(p, { strokeDasharray: 200, strokeDashoffset: 200 });
+    }
+  });
+  ScrollTrigger.create({
+    trigger: archWrap,
+    start: 'top 75%',
+    once: true,
+    onEnter: () => {
+      paths.forEach((p, i) => {
+        gsap.to(p, { strokeDashoffset: 0, duration: 1.2, delay: i * 0.08, ease: 'power2.inOut' });
+      });
+    }
+  });
+})();
+
+// Card hover glow follow mouse
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+    card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+  });
+});
+
+// Fade out scroll hint on scroll
+const hint = document.querySelector('.scroll-hint');
+if (hint) {
+  window.addEventListener('scroll', () => {
+    hint.style.opacity = Math.max(0, 1 - window.scrollY / 200);
+  }, { passive: true });
+}
+</script>
+</body>
+</html>
